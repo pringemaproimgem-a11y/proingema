@@ -998,6 +998,16 @@ header.solid .burger.open span{background:white}
 }
 
 
+.phone-list{grid-row:span 2;display:grid;gap:4px}
+.phone-list div{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.phone-list a{color:#fff;padding:6px 0;font-size:16px;font-weight:700;white-space:nowrap}
+.phone-list a+a{font-size:13px;color:var(--green-2)}
+@media print{
+ .about-copy p{font-size:16px;line-height:1.42}
+ .about-copy .section-title{font-size:40px}
+ .contact-cards{margin-top:30px}
+ .cta-actions{margin-top:28px}
+}
 </style>
 </head>
 <body>
@@ -1047,7 +1057,7 @@ header.solid .burger.open span{background:white}
 </section>
 
 <!-- STATS -->
-<div class="stats"><div class="wrap"><div class="stat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg><div><b data-count="2019">2019</b><span>Inicio de nuestras operaciones</span></div></div><div class="stat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3l4 3-6 8-4-3zM11 12l-2 3M16 5l1-2M7 12a5 5 0 0 0 3 9M4 21h16M13 17h7"/></svg><div><b>INACAL</b><span>Laboratorio de ensayo acreditado<small>NTP ISO/IEC 17025:2017</small></span></div></div><div class="stat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><div><b data-count="3" data-suffix=" ÁREAS">3 ÁREAS</b><span>Suelos · Concreto · Medio ambiente</span></div></div></div></div>
+<div class="stats"><div class="wrap"><div class="stat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1"/></svg><div><b data-count="2019">2019</b><span>Inicio de nuestras operaciones</span></div></div><div class="stat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3l4 3-6 8-4-3zM11 12l-2 3M16 5l1-2M7 12a5 5 0 0 0 3 9M4 21h16M13 17h7"/></svg><div><b>INACAL</b><span>Laboratorio de ensayo acreditado<small>Registro N.° LE-317</small><small>NTP ISO/IEC 17025:2017</small></span></div></div><div class="stat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><div><b data-count="3" data-suffix=" ÁREAS">3 ÁREAS</b><span>Suelos · Concreto · Medio ambiente</span></div></div></div></div>
 <!-- QUIENES SOMOS -->
 <section id="nosotros" class="section-alt">
   <div class="wrap">
@@ -1056,15 +1066,16 @@ header.solid .burger.open span{background:white}
         <img loading="lazy" decoding="async" src="img/edicion/equipo.jpg" alt="Equipo PRO INGEMA S.A.C.">
         <div class="badge-float">
           <b>2026</b>
-          <span>Primer laboratorio acreditado por INACAL en la región Cusco</span>
+          <span>Acreditación INACAL · Registro N.° LE-317</span>
         </div>
       </div>
       <div class="about-copy">
         <div class="kicker reveal">¿Quiénes somos?</div>
         <h2 class="section-title reveal">Ingeniería cusqueña con alcance nacional</h2>
         <div style="margin-top:26px;">
-          <p class="reveal">Fundado en 2019 por un equipo de jóvenes ingenieros cusqueños, el laboratorio nace con el propósito de ofrecer servicios técnicos especializados en el control de calidad de materiales de construcción.</p>
-          <p class="reveal">En 2026, PROINGEMA se convirtió en el primer laboratorio de la región Cusco acreditado por INACAL conforme a la NTP ISO/IEC 17025:2017. El alcance de esta acreditación comprende los ensayos realizados en las matrices de suelo, concreto y medio ambiente, lo cual avala su competencia técnica y la confiabilidad de sus resultados.</p>
+          <p class="reveal">Fundada en 2019 por un equipo de jóvenes ingenieros cusqueños, PRO INGEMA S.A.C. nace con el propósito de brindar servicios técnicos especializados en el control de calidad de materiales de construcción, ensayos en las matrices de suelo, concreto y medio ambiente.</p>
+          <p class="reveal">En 2026, alcanza un importante hito al obtener la acreditación de INACAL con Registro N.° LE-317, bajo los requisitos de la NTP-ISO/IEC 17025:2017, respaldando su competencia técnica y la confiabilidad de sus resultados dentro del alcance acreditado.</p>
+          <p class="reveal">Nuestro compromiso con la calidad, la innovación y la mejora continua nos impulsa a brindar soluciones técnicas confiables para el desarrollo de proyectos a nivel nacional.</p>
         </div>
         <div class="mv-grid stagger">
           <div class="lift-card">
@@ -1085,7 +1096,7 @@ header.solid .burger.open span{background:white}
         <div class="legal-strip reveal">
           <div><b>Razón social</b>PROINGEMA S.A.C.</div>
           <div><b>RUC</b>20604572321</div>
-          <div><b>Dirección</b>A.P.V. San Antonio E-6-4, San Sebastián – Cusco</div>
+          <div><b>Dirección</b>A.V. San Antonio E-6-4, San Sebastián – Cusco</div>
         </div>
       </div>
     </div>
@@ -1455,7 +1466,7 @@ header.solid .burger.open span{background:white}
           </div>
           <div class="flip-card-back">
             <b>INACAL</b>
-            <span>Organismo acreditador nacional</span>
+            <span>Registro N.° LE-317</span>
           </div>
         </div>
       </div>
@@ -1485,7 +1496,11 @@ header.solid .burger.open span{background:white}
     <div class="contact-cards stagger">
       <div class="c-card">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.5 2.1L8 10.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .3 2 .5 3 .7a2 2 0 0 1 1.6 2z"/></svg>
-        <b><a href="tel:+51974260151">974 260 151</a></b><span><a href="tel:+51974260151">Llamadas</a> y <a href="https://wa.me/51974260151">WhatsApp</a></span>
+        <div class="phone-list">
+          <div><a href="tel:+51958094161">958 094 161</a><a href="https://wa.me/51958094161" aria-label="WhatsApp 958 094 161">WhatsApp</a></div>
+          <div><a href="tel:+51974260151">974 260 151</a><a href="https://wa.me/51974260151" aria-label="WhatsApp 974 260 151">WhatsApp</a></div>
+          <div><a href="tel:+51983839329">983 839 329</a><a href="https://wa.me/51983839329" aria-label="WhatsApp 983 839 329">WhatsApp</a></div>
+        </div>
       </div>
       <div class="c-card">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
@@ -1493,7 +1508,7 @@ header.solid .burger.open span{background:white}
       </div>
       <div class="c-card">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <b>A.P.V. San Antonio E-6-4</b><span>San Sebastián – Cusco, Perú</span>
+        <b>A.V. San Antonio E-6-4</b><span>San Sebastián – Cusco, Perú</span>
       </div>
     </div>
 
@@ -1528,9 +1543,9 @@ header.solid .burger.open span{background:white}
         </div>
         <div class="foot-col">
           <h5>Contacto</h5>
-          <p>974 260 151</p>
+          <p><a style="white-space:nowrap" href="tel:+51958094161">958 094 161</a> | <a style="white-space:nowrap" href="tel:+51974260151">974 260 151</a> | <a style="white-space:nowrap" href="tel:+51983839329">983 839 329</a></p>
           <p>proingemasac@gmail.com</p>
-          <p>A.P.V. San Antonio E-6-4, San Sebastián – Cusco</p>
+          <p>A.V. San Antonio E-6-4, San Sebastián – Cusco</p>
         </div>
       </div>
     </div>

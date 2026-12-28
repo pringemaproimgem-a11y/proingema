@@ -3,7 +3,7 @@ import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { Reveal } from "@/components/ui/Reveal";
 
 const STATS = [
-  { value: 10, suffix: "+", label: "Años de experiencia" },
+  { value: 7, suffix: "+", label: "Años de experiencia" },
   { value: 50, suffix: "+", label: "Proyectos ejecutados" },
   { value: 8, suffix: "+", label: "Instituciones públicas" },
   { value: 15, suffix: "+", label: "Servicios especializados" },

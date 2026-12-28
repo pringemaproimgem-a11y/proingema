@@ -6,14 +6,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { BrandImage } from "@/components/ui/BrandImage";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { COMPANY } from "@/lib/constants";
-import { TEAM } from "@/lib/data/team";
-import { resolveImage } from "@/lib/resolve-image";
+import { SPECIALTIES } from "@/lib/data/team";
 
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Conoce la historia, misión, visión, valores y equipo profesional de PRO INGEMA S.A.C., empresa cusqueña de ingeniería geotécnica fundada en 2011.",
+    "Conoce la historia, misión, visión, valores y equipo profesional de PRO INGEMA S.A.C., empresa cusqueña de ingeniería geotécnica fundada en 2019.",
 };
 
 const VALUES = [
@@ -30,7 +28,7 @@ export default function NosotrosPage() {
       <PageHero
         eyebrow="Nosotros"
         title="Ingeniería con identidad cusqueña, estándares nacionales"
-        description="Más de una década construyendo confianza a través de la precisión técnica y el compromiso con cada proyecto."
+        description="Más de 7 años construyendo confianza a través de la precisión técnica y el compromiso con cada proyecto."
       />
 
       <section className="bg-white py-24">
@@ -41,28 +39,17 @@ export default function NosotrosPage() {
               title="Una empresa forjada por ingenieros cusqueños"
             />
             <div className="mt-6 space-y-5 text-base leading-relaxed text-brand-dark/70">
-              <p>
-                <strong className="text-brand-dark">{COMPANY.legalName}</strong> ({COMPANY.fullName})
-                fue creada el {COMPANY.foundedDate} por jóvenes ingenieros cusqueños con el
-                objetivo de competir en el mercado nacional de consultoría y construcción.
-              </p>
-              <p>
-                Desde entonces, hemos consolidado un equipo técnico especializado en geotecnia,
-                mecánica de suelos, geología, estudios ambientales y laboratorio de materiales,
-                atendiendo proyectos de entidades públicas y privadas en distintas regiones del Perú.
-              </p>
-              <p>
-                Hoy, {COMPANY.shortName} es sinónimo de rigor técnico y confiabilidad para
-                proyectos de infraestructura de alta exigencia, respaldados por más de{" "}
-                {new Date().getFullYear() - COMPANY.foundedYear} años de trayectoria continua.
-              </p>
+              <p>Fundada en 2019 por un equipo de jóvenes ingenieros cusqueños, PRO INGEMA S.A.C. nace con el propósito de brindar servicios técnicos especializados en el control de calidad de materiales de construcción, ensayos en las matrices de suelo, concreto y medio ambiente.</p>
+              <p>En 2026, alcanza un importante hito al obtener la acreditación de INACAL con Registro N.° LE-317, bajo los requisitos de la NTP-ISO/IEC 17025:2017, respaldando su competencia técnica y la confiabilidad de sus resultados dentro del alcance acreditado.</p>
+              <p>Nuestro compromiso con la calidad, la innovación y la mejora continua nos impulsa a brindar soluciones técnicas confiables para el desarrollo de proyectos a nivel nacional.</p>
             </div>
           </div>
           <Reveal>
             <BrandImage
-              src="https://images.unsplash.com/photo-1541976590-713941681591?w=1200&q=80"
-              alt="Sede e instalaciones de PRO INGEMA"
-              className="aspect-[4/3] w-full rounded-2xl"
+              src="/brochure/img/edicion/equipo.jpg"
+              alt="Equipo de PRO INGEMA durante un estudio de campo en los Andes"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="mx-auto aspect-[4/5] w-full max-w-lg rounded-2xl"
             />
           </Reveal>
         </Container>
@@ -76,9 +63,7 @@ export default function NosotrosPage() {
               <Target className="relative h-10 w-10 text-brand-green" strokeWidth={1.5} />
               <h3 className="relative mt-6 font-display text-2xl font-semibold">Misión</h3>
               <p className="relative mt-4 leading-relaxed text-white/70">
-                Brindar servicios de ingeniería geotécnica, estudios de suelos y laboratorio de
-                materiales con altos estándares de calidad, seguridad y rigor técnico,
-                contribuyendo al desarrollo seguro y sostenible de la infraestructura del país.
+                Brindar servicios técnicos confiables y oportunos para todo tipo de proyectos y clientes, asegurando que los altos estándares de calidad se mantengan invariables en cada ensayo realizado.
               </p>
             </Reveal>
             <Reveal delay={0.1} className="group relative overflow-hidden rounded-2xl bg-brand-green p-10 text-white">
@@ -86,9 +71,7 @@ export default function NosotrosPage() {
               <Eye className="relative h-10 w-10 text-white" strokeWidth={1.5} />
               <h3 className="relative mt-6 font-display text-2xl font-semibold">Visión</h3>
               <p className="relative mt-4 leading-relaxed text-white/90">
-                Ser reconocidos como una de las empresas de consultoría en ingeniería geotécnica
-                más confiables del sur del Perú, expandiendo nuestra cobertura nacional a través de
-                la innovación tecnológica y la excelencia profesional.
+                Ser una empresa referente en el sur del país, reconocida por su compromiso, calidad profesional y experiencia.
               </p>
             </Reveal>
           </div>
@@ -126,50 +109,30 @@ export default function NosotrosPage() {
       <section className="bg-[#f7f8f7] py-24">
         <Container>
           <SectionHeading eyebrow="Nuestro Equipo" title="Equipo profesional" />
-          <div className="mt-14 grid gap-8 lg:grid-cols-3">
-            {TEAM.map((member) => (
-              <Reveal key={member.name} className="lg:col-span-1">
-                <div className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_16px_-4px_rgba(0,0,0,0.06)]">
-                  <BrandImage
-                    src={resolveImage(member.image)}
-                    alt={member.name}
-                    icon="hard-hat"
-                    className="aspect-[4/3] w-full"
-                  />
-                  <div className="p-7">
-                    <h3 className="font-display text-lg font-semibold text-brand-dark">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-brand-green-dark">
-                      {member.role} — {member.cip}
-                    </p>
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-dark/45">
-                      Especialista en
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {member.specialties.map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-full bg-brand-green/10 px-3 py-1 text-xs font-medium text-brand-green-dark"
-                        >
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-            <Reveal delay={0.15} className="flex flex-col justify-center rounded-2xl border border-dashed border-brand-dark/15 p-8 lg:col-span-2">
-              <p className="font-display text-xl font-semibold text-brand-dark">
-                Un equipo multidisciplinario respalda cada proyecto
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-2">
+            <Reveal>
+              <BrandImage
+                src="/images/pro-ingema/equipo-laboratorio.jpg"
+                alt="Equipo profesional de PRO INGEMA en el laboratorio de materiales"
+                className="aspect-[4/3] w-full rounded-2xl"
+                sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+            </Reveal>
+            <Reveal delay={0.15}>
+              <p className="leading-relaxed text-brand-dark/75">
+                Contamos con un equipo multidisciplinario de ingenieros, técnicos, analistas de laboratorio y profesionales especializados en mecánica de suelos, geología, cimentaciones, carreteras, canteras y medio ambiente.
               </p>
-              <p className="mt-3 leading-relaxed text-brand-dark/65">
-                Además de nuestra gerencia general, contamos con ingenieros de campo,
-                técnicos de laboratorio y personal de apoyo especializado en mecánica de
-                suelos, geología, cimentaciones, carreteras y canteras, garantizando
-                cobertura técnica en cada etapa del proyecto.
+              <p className="mt-4 leading-relaxed text-brand-dark/75">
+                Nuestro personal se encuentra capacitado y es evaluado continuamente conforme a los requisitos de la norma NTP-ISO/IEC 17025, garantizando competencia técnica, confiabilidad y calidad en los servicios que brindamos, respaldados por nuestra acreditación ante el INACAL.
               </p>
+              <h3 className="mt-6 text-sm font-semibold text-brand-dark">Especialistas en</h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {SPECIALTIES.map((specialty) => (
+                  <li key={specialty} className="rounded-full bg-brand-green/10 px-3 py-1 text-sm text-green-900">
+                    {specialty}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
         </Container>

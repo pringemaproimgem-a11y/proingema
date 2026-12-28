@@ -6,9 +6,9 @@ import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 const REASONS = [
   {
     icon: Award,
-    title: "Más de 10 años de experiencia",
+    title: "Más de 7 años de experiencia",
     description:
-      "Desde 2011 ejecutando estudios y proyectos de ingeniería geotécnica en el sur del Perú.",
+      "Desde 2019 ejecutando estudios y proyectos de ingeniería geotécnica en el sur del Perú.",
   },
   {
     icon: FlaskConical,
