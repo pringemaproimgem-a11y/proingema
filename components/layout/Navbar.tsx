@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Phone, ArrowUpRight, FileText } from "lucide-react";
-import { NAV_LINKS, COMPANY } from "@/lib/constants";
+import { Menu, X, Phone, FileText } from "lucide-react";
+import { NAV_LINKS, COMPANY, PHONES, FEEDBACK, SOCIAL_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
@@ -41,23 +41,32 @@ export function Navbar() {
           : "bg-gradient-to-b from-brand-dark/70 to-transparent",
       )}
     >
-      <div className="hidden border-b border-white/10 lg:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-end gap-6 px-10 py-1.5 text-xs text-white/60">
-          <a href={`mailto:${COMPANY.email}`} className="hover:text-brand-green transition-colors">
-            {COMPANY.email}
-          </a>
-          <span className="h-3 w-px bg-white/15" />
-          <a href={`tel:${COMPANY.phoneHref}`} className="flex items-center gap-1.5 hover:text-brand-green transition-colors">
-            <Phone className="h-3 w-3" />
-            {COMPANY.phone}
-          </a>
-          <span className="h-3 w-px bg-white/15" />
-          <span>RUC {COMPANY.ruc}</span>
+      <div className="border-b border-white/15 bg-black/25">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-2 text-xs text-white/90 sm:px-8 lg:px-10">
+          <div className="flex items-center gap-3 sm:gap-5">
+            <Phone className="h-3.5 w-3.5" />
+            {PHONES.slice(0, 2).map(({ label, number }, index) => (
+              <a key={number} href={"tel:+" + number} className={cn("hover:underline", index ? "hidden md:inline" : "font-semibold")}>
+                {label}
+              </a>
+            ))}
+            <a href={"mailto:" + COMPANY.email} className="hidden hover:underline lg:inline">{COMPANY.email}</a>
+            <span className="hidden xl:inline">RUC {COMPANY.ruc}</span>
+          </div>
+          <div className="flex items-center gap-5">
+            {SOCIAL_LINKS.map(({ label, href }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                className="hidden hover:underline sm:inline" title={"Buscar PRO INGEMA en " + label}>
+                {label}
+              </a>
+            ))}
+            <a href={FEEDBACK} className="hover:underline">Quejas y sugerencias</a>
+          </div>
         </div>
       </div>
 
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Ir al inicio de PRO INGEMA">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
+        <Link href="/" className="flex shrink-0 items-center rounded-lg bg-white p-1" aria-label="Ir al inicio de PRO INGEMA">
           <BrandLogo placement="navbar" />
         </Link>
 
@@ -69,7 +78,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "relative rounded-full px-2 py-2 text-xs xl:px-3 xl:text-sm font-medium transition-colors",
                   active ? "text-white" : "text-white/65 hover:text-white",
                 )}
               >
@@ -92,20 +101,14 @@ export function Navbar() {
             <FileText className="h-4 w-4" />
             Brochure
           </a>
-          <Link
-            href="/contacto"
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-green px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(0,181,26,0.55)] transition-all hover:-translate-y-0.5 hover:bg-brand-green-dark"
-          >
-            Solicitar Cotización
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           className="flex h-10 w-10 items-center justify-center rounded-lg text-white lg:hidden"
-          aria-label="Abrir menú"
+          aria-expanded={open}
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -120,10 +123,11 @@ export function Navbar() {
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden border-t border-white/10 lg:hidden"
           >
-            <div className="flex flex-col gap-1 px-5 py-4">
+            <div className="flex max-h-[calc(100dvh-150px)] flex-col gap-1 overflow-y-auto px-5 py-4">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
+                  onClick={() => setOpen(false)}
                   href={link.href}
                   className={cn(
                     "rounded-lg px-4 py-3 text-sm font-medium",
@@ -144,12 +148,11 @@ export function Navbar() {
                 <FileText className="h-4 w-4" />
                 Ver Brochure
               </a>
-              <Link
-                href="/contacto"
-                className="rounded-lg bg-brand-green px-4 py-3 text-center text-sm font-semibold text-white"
-              >
-                Solicitar Cotización
-              </Link>
+              <div className="flex justify-center gap-6 py-3 text-sm text-white sm:hidden">
+                {SOCIAL_LINKS.map(({ label, href }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                ))}
+              </div>
             </div>
           </motion.div>
         ) : null}

@@ -1,24 +1,8 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { COMPANY, NAV_LINKS } from "@/lib/constants";
+import { COMPANY, NAV_LINKS, PHONES, SOCIAL_LINKS, FEEDBACK } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-
-function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
-      <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z" />
-    </svg>
-  );
-}
-
-function LinkedinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
-      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" />
-    </svg>
-  );
-}
 
 const SERVICE_LINKS = [
   { href: "/servicios", label: "Estudios Geotécnicos" },
@@ -44,21 +28,14 @@ export function Footer() {
               suelos, laboratorio de materiales y consultoría de ingeniería desde{" "}
               {COMPANY.foundedYear}.
             </p>
-            <div className="mt-6 flex gap-3">
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-brand-green hover:text-brand-green"
-              >
-                <FacebookIcon />
-              </a>
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-brand-green hover:text-brand-green"
-              >
-                <LinkedinIcon />
-              </a>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm">
+              {SOCIAL_LINKS.map(({ label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                  title={"Buscar PRO INGEMA en " + label}
+                  className="rounded-full border border-white/25 px-4 py-2 hover:border-brand-green">
+                  {label}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -109,9 +86,11 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-brand-green" />
-                <a href={`tel:${COMPANY.phoneHref}`} className="hover:text-brand-green">
-                  {COMPANY.phone}
-                </a>
+                <div className="grid gap-2">
+                  {PHONES.map(({ label, number }) => (
+                    <a key={number} href={"tel:+" + number} className="hover:text-brand-green">{label}</a>
+                  ))}
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-brand-green" />
@@ -127,7 +106,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} PRO INGEMA S.A.C. — RUC {COMPANY.ruc}. Todos los derechos reservados.
           </p>
-          <p>Gerente General: {COMPANY.manager} — CIP {COMPANY.cip}</p>
+          <a href={FEEDBACK} className="text-white/80 hover:text-brand-green">Quejas y sugerencias</a>
         </div>
       </Container>
     </footer>
