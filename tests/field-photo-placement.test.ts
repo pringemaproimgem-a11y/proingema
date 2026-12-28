@@ -3,25 +3,20 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-import { getFieldPhotosByPlacement } from "../lib/data/gallery.ts";
 import { SERVICES } from "../lib/data/services.ts";
 
-test("los servicios geotécnicos y de campo usan fotografías reales pertinentes", () => {
-  const geotechnical = SERVICES.find(
-    (service) => service.slug === "estudios-geotecnicos",
-  );
-  const fieldTests = SERVICES.find(
-    (service) => service.slug === "ensayos-de-campo",
-  );
-
-  assert.equal(
-    geotechnical?.image,
-    getFieldPhotosByPlacement("service-geotechnical")[0].image,
-  );
-  assert.equal(
-    fieldTests?.image,
-    getFieldPhotosByPlacement("service-field-tests")[0].image,
-  );
+test("el catálogo presenta las fotos seleccionadas de los seis servicios", () => {
+  assert.deepEqual(SERVICES.map((service) => path.basename(service.image)), [
+    "spt-campo.jpg",
+    "estudio-geofisico.jpg",
+    "muestras-mezcla.jpg",
+    "spt-urbano.jpg",
+    "monitoreo-ambiental.jpg",
+    "equipo-geofisica.jpg",
+  ]);
+  for (const { image } of SERVICES) {
+    assert.ok(readFileSync(path.join("public", image)).length > 0);
+  }
 });
 
 test("la portada usa fotografías locales y carga primero el hero", () => {

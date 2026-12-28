@@ -84,12 +84,7 @@ test("las ubicaciones destacadas son únicas donde corresponde", () => {
   assert.equal(typeof selectPlacement, "function");
   assert.equal(typeof selectPhoto, "function");
 
-  for (const placement of [
-    "home-hero",
-    "home-about",
-    "service-geotechnical",
-    "service-field-tests",
-  ]) {
+  for (const placement of ["home-hero", "home-about"] as const) {
     assert.equal(selectPlacement(placement).length, 1, placement);
   }
 
