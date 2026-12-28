@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { COMPANY } from "@/lib/constants";
+import { COMPANY, PHONES, whatsappLink } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -17,12 +17,6 @@ const CONTACT_ITEMS = [
     icon: MapPin,
     label: "Ubicación",
     value: COMPANY.address,
-  },
-  {
-    icon: Phone,
-    label: "Teléfono / WhatsApp",
-    value: COMPANY.phone,
-    href: `tel:${COMPANY.phoneHref}`,
   },
   {
     icon: Mail,
@@ -38,10 +32,6 @@ const CONTACT_ITEMS = [
 ];
 
 export default function ContactoPage() {
-  const whatsappMessage = encodeURIComponent(
-    "Hola PRO INGEMA, quisiera solicitar información sobre sus servicios de ingeniería y geotecnia.",
-  );
-
   return (
     <>
       <PageHero
@@ -89,15 +79,19 @@ export default function ContactoPage() {
               </div>
 
               <Reveal delay={0.15}>
-                <a
-                  href={`https://wa.me/${COMPANY.whatsappNumber}?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(37,211,102,0.55)] transition-all hover:-translate-y-0.5"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Escríbenos por WhatsApp
-                </a>
+                <div className="mt-6 rounded-2xl border border-black/5 p-5">
+                  <h3 className="flex items-center gap-2 font-semibold"><Phone size={18} /> Teléfono y WhatsApp</h3>
+                  {PHONES.map(({ label, number }) => (
+                    <div key={number} className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+                      <a href={"tel:+" + number} className="hover:underline">{label}</a>
+                      <a href={whatsappLink(number)} target="_blank" rel="noopener noreferrer"
+                        aria-label={"WhatsApp " + label}
+                        className="flex items-center gap-2 rounded-full bg-green-800 px-4 py-2 font-semibold text-white hover:bg-green-900">
+                        <MessageCircle size={16} /> WhatsApp
+                      </a>
+                    </div>
+                  ))}
+                </div>
               </Reveal>
             </div>
 
