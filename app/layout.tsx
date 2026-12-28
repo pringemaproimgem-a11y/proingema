@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | PRO INGEMA S.A.C.",
   },
   description:
-    "PRO INGEMA S.A.C. — Especialistas en estudios geotécnicos, mecánica de suelos, geología, estudios ambientales y laboratorio de materiales en Cusco, Perú, desde 2011.",
+    "PRO INGEMA S.A.C. — Especialistas en estudios geotécnicos, mecánica de suelos, geología, estudios ambientales y laboratorio de materiales en Cusco, Perú, desde 2019.",
   keywords: [
     "geotecnia Cusco",
     "estudio de suelos Perú",
