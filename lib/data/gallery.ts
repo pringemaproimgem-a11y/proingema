@@ -3,8 +3,6 @@ export type GalleryCategory = "Calicatas" | "Densidad de campo" | "Obras viales"
 export type FieldPhotoPlacement =
   | "home-hero"
   | "home-about"
-  | "service-geotechnical"
-  | "service-field-tests"
   | "geotechnics"
   | "projects";
 
@@ -49,7 +47,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     alt: "Especialista de PRO INGEMA midiendo una calicata abierta en una vía urbana",
     image: "/images/field-work/calicata-via-urbana-02.jpg",
     orientation: "landscape",
-    placements: ["service-geotechnical", "geotechnics"],
+    placements: ["geotechnics"],
   },
   {
     id: "calicata-via-urbana-03",
@@ -218,7 +216,6 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     alt: "Especialista ejecutando control de densidad en una vía en proceso de construcción",
     image: "/images/field-work/densidad-obra-vial-01.jpg",
     orientation: "landscape",
-    placements: ["service-field-tests"],
   },
   {
     id: "densidad-obra-vial-02",

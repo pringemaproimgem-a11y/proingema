@@ -1,5 +1,3 @@
-import { getFieldPhotosByPlacement } from "./gallery.ts";
-
 export type Service = {
   slug: string;
   title: string;
@@ -11,9 +9,6 @@ export type Service = {
   image: string;
 };
 
-const GEOTECHNICAL_PHOTO = getFieldPhotosByPlacement("service-geotechnical")[0];
-const FIELD_TEST_PHOTO = getFieldPhotosByPlacement("service-field-tests")[0];
-
 export const SERVICES: Service[] = [
   {
     slug: "estudios-geotecnicos",
@@ -23,7 +18,7 @@ export const SERVICES: Service[] = [
     description: "Integramos calicatas, perforaciones, ensayos in situ y resultados de laboratorio para interpretar el terreno y sustentar decisiones de diseño.",
     benefits: ["Reconocimiento directo del terreno", "Parámetros para diseño y construcción", "Recomendaciones técnicas integradas"],
     applications: ["Cimentaciones", "Pavimentos", "Taludes", "Redes de agua y riego"],
-    image: GEOTECHNICAL_PHOTO.image,
+    image: "/images/pro-ingema/spt-campo.jpg",
   },
   {
     slug: "estudios-geofisicos",
@@ -33,7 +28,7 @@ export const SERVICES: Service[] = [
     description: "Ejecutamos refracción sísmica, MASW, MAM–ReMi, tomografía eléctrica, SEV y mediciones HVSR según las necesidades del proyecto.",
     benefits: ["Cobertura continua del subsuelo", "Menor intervención del terreno", "Integración con datos geotécnicos"],
     applications: ["Perfiles de velocidad", "Profundidad de basamento", "Estratigrafía", "Evaluación sísmica"],
-    image: "/images/pro-ingema/geofisica-campo.jpg",
+    image: "/images/pro-ingema/estudio-geofisico.jpg",
   },
   {
     slug: "laboratorio-de-materiales",
@@ -43,7 +38,7 @@ export const SERVICES: Service[] = [
     description: "Realizamos ensayos estándar y especiales para caracterización, compactación, resistencia y desempeño de materiales de construcción.",
     benefits: ["Resultados trazables", "Soporte para control de obra", "Lectura técnica de resultados"],
     applications: ["Suelos", "Agregados", "Concreto fresco y endurecido", "Morteros"],
-    image: "/images/pro-ingema/diseno-mezcla.jpg",
+    image: "/images/pro-ingema/muestras-mezcla.jpg",
   },
   {
     slug: "ensayos-de-campo",
@@ -53,7 +48,7 @@ export const SERVICES: Service[] = [
     description: "Nuestro equipo se desplaza a obra para ejecutar controles de densidad, SPT, DPL, humedad, esclerometría, extracción de testigos y carga de placa.",
     benefits: ["Resultados representativos de obra", "Respuesta técnica oportuna", "Registro fotográfico de ejecución"],
     applications: ["Control de rellenos", "Investigación SPT y DPL", "Evaluación de concreto", "Carga de placa"],
-    image: FIELD_TEST_PHOTO.image,
+    image: "/images/pro-ingema/spt-urbano.jpg",
   },
   {
     slug: "estudios-ambientales",
@@ -63,7 +58,7 @@ export const SERVICES: Service[] = [
     description: "Desarrollamos evaluaciones ambientales, instrumentos preventivos y correctivos, biodiversidad, residuos, gestión social y soporte territorial.",
     benefits: ["Visión integral del entorno", "Gestión documentada de compromisos", "Acompañamiento multidisciplinario"],
     applications: ["Monitoreo ambiental", "Instrumentos de gestión", "Gestión social", "Saneamiento territorial"],
-    image: "/images/pro-ingema/exploracion-roca.jpg",
+    image: "/images/pro-ingema/monitoreo-ambiental.jpg",
   },
   {
     slug: "consultoria-tecnica",
