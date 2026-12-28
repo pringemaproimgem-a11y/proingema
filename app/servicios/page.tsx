@@ -20,7 +20,7 @@ export default function ServiciosPage() {
     <>
       <PageHero
         eyebrow="Servicios"
-        title="Catálogo integral de ingeniería geotécnica"
+        title="Catálogo integral de nuestros servicios"
         description="Acompañamos cada etapa de tu proyecto: exploración de campo, ensayos de laboratorio, estudios especializados y control de calidad de materiales."
       />
 
@@ -39,7 +39,8 @@ export default function ServiciosPage() {
                     src={resolveImage(service.image)}
                     alt={service.title}
                     icon={service.icon}
-                    className="aspect-[4/3] w-full rounded-2xl"
+                    className={cn("w-full rounded-2xl", service.slug === "estudios-ambientales" ? "aspect-square" : "aspect-[4/3]")}
+                    imageClassName={service.slug === "estudios-ambientales" ? "object-top" : undefined}
                   />
                 </div>
                 <div className={cn(index % 2 === 1 && "lg:order-1")}>
